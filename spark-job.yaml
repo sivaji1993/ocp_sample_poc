@@ -1,0 +1,13 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: hello-world-job
+spec:
+  template:
+    spec:
+      containers:
+      - name: hello-processor
+        image: image-registry.openshift-image-registry.svc:5000/YOUR_NAMESPACE/hello-world-app:latest
+        imagePullPolicy: Always
+        # We can just run the default CMD defined in the Dockerfile
+      restartPolicy: Never
